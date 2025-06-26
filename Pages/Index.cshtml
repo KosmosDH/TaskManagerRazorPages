@@ -2,6 +2,13 @@
 @model IndexModel
 @inject ITaskService taskService
 
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <span>@Model.ErrorMessage</span>
+    </div>
+}
+
 <div class="container-fluid border-bottom border-primary mb-3">
     <p class="fs-4">Tasks</p>
 </div>
@@ -9,13 +16,23 @@
 @foreach (UserTask task in taskService.GetTasks())
 {
     <div class="card mb-3">
-        <div class="card-header">
-            <p class="card-text">@task.Title</p>
+        <div class="card-header d-flex align-items-center">
+            <div class="container-fluid">
+                <p class="card-text">@task.Title</p>
+            </div>
+            <div class="container-fluid p-0 d-flex flex-row-reverse gap-2">
+                <a class="btn btn-danger" asp-page="/EditTask" asp-page-handler="DeleteTask" asp-route-id="@task.Id"><i class="bi bi-trash3-fill"></i> Delete</a>
+                <a class="btn btn-primary" asp-page="/EditTask" asp-route-id="@task.Id"><i class="bi bi-pencil-fill"></i> Edit</a>
+            </div>
         </div>
         <div class="card-body">
             @if (task.Description != null)
             {
                 <p class="card-text">@task.Description</p>
+            }
+            else
+            {
+                <p class="card-text text-secondary">Description is empty...</p>
             }
         </div>
         <div class="card-footer">

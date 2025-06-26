@@ -1,4 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
+using TaskManagerRazorPages.Exceptions;
 using TaskManagerRazorPages.Models;
 
 namespace TaskManagerRazorPages.Services.Implementations
@@ -6,9 +7,11 @@ namespace TaskManagerRazorPages.Services.Implementations
     public class TaskService : ITaskService
     {
         private readonly List<UserTask> _tasks;
+        private long _nextTaskId;
         public TaskService()
         {
             _tasks = new List<UserTask>();
+            _nextTaskId = 0;
         }
 
         public List<UserTask> GetTasks()
@@ -18,8 +21,37 @@ namespace TaskManagerRazorPages.Services.Implementations
         
         public void CreateTask(string title, string? description)
         {
-            UserTask task = new UserTask() { Title=title, Description=description };
+            UserTask task = new UserTask() { Id = _nextTaskId++,Title=title, Description=description };
             _tasks.Add(task);
+        }
+
+        public UserTask? GetTaskById(long id)
+        {
+            foreach (UserTask task in _tasks)
+            {
+                if (task.Id == id)
+                    return task;
+            }
+            return null;
+        }
+
+        public void DeleteTask(long id)
+        {
+            UserTask? task;
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                task = _tasks[i];
+
+                if (task == null)
+                    continue;
+
+                if (task.Id == id)
+                {
+                    _tasks.RemoveAt(i);
+                    return;
+                }
+            }
+            throw new TaskNotFoundException(id);
         }
 
     }

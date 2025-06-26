@@ -1,0 +1,27 @@
+﻿@page
+@model TaskManagerRazorPages.Pages.EditTaskModel
+
+<div class="container-fluid border-bottom border-primary mb-3">
+    <p class="fs-4">Task Edit</p>
+</div>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label" asp-for="Title">Title:</label>
+        <input class="form-control" asp-for="Title" />
+        <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Description">Description:</label>
+        <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+        <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="CreatedAt">Creation Data:</label>
+        <input class="form-control" asp-for="CreatedAt" />
+        <span class="text-danger" asp-validation-for="CreatedAt"></span>
+    </div>
+    <div class="mb-3">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-floppy2"></i> Save</button>
+    </div>
+</form>
