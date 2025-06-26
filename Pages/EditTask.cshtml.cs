@@ -41,6 +41,22 @@ namespace TaskManagerRazorPages.Pages
             return RedirectToHome();
         }
 
+        public IActionResult OnGetStatusTask()
+        {
+            if (TaskId == null)
+                return RedirectToHome("The task ID is not specified");
+            try
+            {
+                _taskService.ChangeStatusTask((long)TaskId);
+            }
+            catch (TaskNotFoundException)
+            {
+                return RedirectToHome($"Task with id {TaskId} not exist");
+            }
+
+            return RedirectToHome();
+        }
+
         [BindProperty]
         [Required(ErrorMessage = "The task title should not be empty")]
         [StringLength(64, MinimumLength = 3, ErrorMessage = "The task title must be between 3 and 64 characters long")]

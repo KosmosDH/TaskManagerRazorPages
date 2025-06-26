@@ -54,5 +54,19 @@ namespace TaskManagerRazorPages.Services.Implementations
             throw new TaskNotFoundException(id);
         }
 
+        public void ChangeStatusTask(long id, bool isDone)
+        {
+            UserTask? task = GetTaskById(id);
+            if (task == null)
+                throw new TaskNotFoundException(id);
+            task.IsDone = isDone;
+        }
+        public void ChangeStatusTask(long id)
+        {
+            UserTask? task = GetTaskById(id);
+            if (task == null)
+                throw new TaskNotFoundException(id);
+            task.IsDone = !task.IsDone;
+        }
     }
 }
