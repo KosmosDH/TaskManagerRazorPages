@@ -1,0 +1,25 @@
+﻿@page
+@model IndexModel
+@inject ITaskService taskService
+
+<div class="container-fluid border-bottom border-primary mb-3">
+    <p class="fs-4">Tasks</p>
+</div>
+
+@foreach (UserTask task in taskService.GetTasks())
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <p class="card-text">@task.Title</p>
+        </div>
+        <div class="card-body">
+            @if (task.Description != null)
+            {
+                <p class="card-text">@task.Description</p>
+            }
+        </div>
+        <div class="card-footer">
+            <p class="card-text"><i class="bi bi-alarm"></i> @task.CreatedAt</p>
+        </div>
+    </div>  
+}
